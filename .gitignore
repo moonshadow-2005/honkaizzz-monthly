@@ -1,0 +1,37 @@
+# Private data and historical local work
+/崩铁/
+/绝区零/
+/报告输出/
+/便携版/
+/.tools/
+/使用说明.txt
+*.pdf
+*.xlsx
+*.csv
+*.zip
+*.png
+
+# Isolated runtime and generated files
+/.runtime/
+/.venv/
+/.browser/
+/.calendar-preview/
+/.portable-test/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+/build/
+/dist/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Secrets
+.env
+.env.*
+!.env.example
+*cookie*.txt
+*token*.txt
+credentials.json
+*.log

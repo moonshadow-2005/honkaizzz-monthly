@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "honkaizzz-monthly"
+version = "0.1.0"
+description = "Official-login monthly ledger exports and daily/weekly calendars for Honkai: Star Rail and Zenless Zone Zero."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT; bundled font has its own license"}
+dependencies = [
+  "requests>=2.31,<3", "websocket-client>=1.7,<2", "openpyxl>=3.1,<4",
+  "tzdata>=2024.1", "reportlab>=3.6,<5", "pypdf>=5,<7",
+]
+
+[project.scripts]
+honkaizzz-monthly = "ledger_tool.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ledger_tool = ["assets/fonts/*.ttc", "assets/licenses/*.txt"]
