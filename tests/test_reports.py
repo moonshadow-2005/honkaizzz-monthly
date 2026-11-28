@@ -1,4 +1,6 @@
 import json
+import contextlib
+import io
 from pathlib import Path
 import tempfile
 import unittest
@@ -57,6 +59,16 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(len(report['generated']), 2)
         self.assertEqual(report['generated'][1]['daily_missing_dates'], [])
         self.assertEqual(len(PdfReader(self.root / report['combined_pdf']).pages), 2)
+
+    def test_report_generation_with_western_windows_stdout(self):
+        make_ledger(self.root, '崩铁')
+        # Redirected output on English Windows commonly defaults to cp1252.
+        with io.TextIOWrapper(io.BytesIO(), encoding='cp1252', errors='strict') as output:
+            with contextlib.redirect_stdout(output):
+                report = build_game('崩铁', base=self.root, create_previews=False)
+        reader = PdfReader(self.root / report['combined_pdf'])
+        self.assertEqual(len(reader.pages), 2)
+        self.assertIn('崩铁', reader.pages[0].extract_text())
 
     def test_month_with_zero_records_is_kept(self):
         make_ledger(self.root, '崩铁')

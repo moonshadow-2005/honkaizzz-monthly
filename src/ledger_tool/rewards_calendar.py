@@ -475,11 +475,12 @@ def build_game(game, base=None, allow_incomplete=False, create_previews=True):
             writer.writerow([week['week_start'],week['week_last_day'],status_names[week['status']],week['observed'],week['target'],
                              week['actual_total'],week['extra_amount'],week['missing_amount'] if week['status']=='missing' else 0,
                              missing_description(week['missing_parts']),week['owner_month']])
-    print(json.dumps({'game':game,'pages':data['combined_pages'],'months':generated},ensure_ascii=False),flush=True)
     return data
 
 
 def main():
+    from .main import configure_console
+    configure_console()
     games=[build_game(game) for game in ['崩铁','绝区零']]
     paths=[]
     for month in sorted({month for data in games for month in data['months']}):
