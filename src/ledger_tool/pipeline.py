@@ -28,7 +28,8 @@ def run_export(script, destination, uid, port, log):
 
 
 def new_run_directory(output_root):
-    stamp = datetime.now(ZoneInfo('Asia/Shanghai')).strftime('%Y年%m月%d日_%H%M%S')
+    now = datetime.now(ZoneInfo('Asia/Shanghai'))
+    stamp = f'{now.year:04d}年{now.month:02d}月{now.day:02d}日_{now:%H%M%S}'
     directory = Path(output_root) / stamp
     suffix = 2
     while directory.exists():

@@ -39,6 +39,7 @@ class PipelineTests(unittest.TestCase):
             directory, result = run_pipeline(9999, Path(temp), Path(temp), log=messages.append,
                 session_factory=lambda _: session, export_runner=export)
             self.assertEqual(result['pages'], 4)
+            self.assertRegex(directory.name, r'^\d{4}年\d{2}月\d{2}日_\d{6}(?:_\d+)?$')
             self.assertEqual(len(PdfReader(directory / result['combined_pdf']).pages), 4)
             self.assertEqual(len(result['warnings']), 1)
             self.assertFalse(result['errors'])

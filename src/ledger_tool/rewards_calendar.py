@@ -280,7 +280,8 @@ def render_month(data, month, destination):
     badge = '（汇总待同步）' if pending_month else ''
     text(margin, 800+shift, f'{game} · {year} 年 {number} 月领取日历{badge}', 20, max_width=content_w)
     text(margin, 780+shift, '日常：每日 04:00 换日；周常：周一 04:00 更新（均为北京时间）。', 9, muted)
-    text(margin, 764+shift, f'数据截至 {snapshot:%Y年%m月%d日 %H:%M}；本页右侧按完整周检查，含跨月领取记录。', 8.3, muted)
+    snapshot_label = f'{snapshot.year:04d}年{snapshot.month:02d}月{snapshot.day:02d}日 {snapshot:%H:%M}'
+    text(margin, 764+shift, f'数据截至 {snapshot_label}；本页右侧按完整周检查，含跨月领取记录。', 8.3, muted)
     text(margin, 749+shift, f"日常：{config['login_label']}90＋{config['daily_label']}60；周常：{config['weekly_rule']} {config['currency']}。", 8.5)
     legends = [('complete','已完成'),('missing','记录缺项'),('missing_both','两项均缺'),('pending','未结/待同步'),('boundary','边界待核对'),('future','未到日期')]
     for index, (key,label) in enumerate(legends):

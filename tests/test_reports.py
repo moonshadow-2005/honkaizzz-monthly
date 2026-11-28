@@ -69,6 +69,7 @@ class ReportTests(unittest.TestCase):
         reader = PdfReader(self.root / report['combined_pdf'])
         self.assertEqual(len(reader.pages), 2)
         self.assertIn('崩铁', reader.pages[0].extract_text())
+        self.assertIn('2026年02月02日 03:00', reader.pages[0].extract_text())
 
     def test_month_with_zero_records_is_kept(self):
         make_ledger(self.root, '崩铁')
